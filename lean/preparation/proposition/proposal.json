@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "(n^2 + n + 1)/3",
+      "id": "integral",
+      "lean_fragment": "3 ∣ x ^ 2 + x + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not a prime",
+      "id": "prime",
+      "lean_fragment": "Nat.Prime ((x ^ 2 + x + 1) / 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "iterations of map n -> (n^2 + n + 1)/3",
+      "id": "iterate",
+      "lean_fragment": "(fun x : ℕ => (x ^ 2 + x + 1) / 3)^[j] n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one less than the number of iterations",
+      "id": "successes",
+      "lean_fragment": "∀ j : ℕ, j < k → karttunenStep (karttunenValue n j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "until a number that is not a prime is encountered",
+      "id": "stop",
+      "lean_fragment": "¬ karttunenStep (karttunenValue n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all nonnegative integers appear, eventually",
+      "id": "universal",
+      "lean_fragment": "∀ k : ℕ, ∃ n : ℕ, karttunenRun n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a0c4aa252f52fcdf96ff1926e5ced67b8d6c23f",
+  "reading": {
+    "en": {
+      "contribution": "The question combines prime values at successive steps with a specific termination condition.",
+      "credit": "Paolo Xausa proposed the conjecture in Antti Karttunen’s entry. The Open Math Agents statement by thatoneguy006 uses a stopping test. The proposed reduction by para1lel retains two hypotheses.",
+      "motivation": "Can a single quadratic rule generate every finite length of consecutive prime values?",
+      "statement": "For a nonnegative integer $n$, start with $x_0=n$. At each step compute\n$$x_{j+1}=\\frac{x_j^2+x_j+1}{3}.$$\nStop at the first result that is not an integer prime, including any nonintegral result. The starting value is never tested. Write $a(n)=k$ if $x_1,\\ldots,x_k$ are prime and $x_{k+1}$ fails the test.\n\nFor every nonnegative integer $k$, is there a nonnegative integer $n$ with $a(n)=k$?",
+      "title": "Does every prime run length occur in a quadratic iteration?"
+    },
+    "zh": {
+      "contribution": "这个问题同时要求前面各步都得到素数，并在指定的下一步停止。",
+      "credit": "Paolo Xausa 在 Antti Karttunen 的条目中提出猜想。thatoneguy006 给出的外部声明使用停止检验，para1lel 的归约仍有两个待证假设。",
+      "motivation": "同一条二次迭代规则能否产生任意指定长度的连续素数串？",
+      "statement": "从非负整数 $x_0=n$ 出发，每步计算\n$$x_{j+1}=\\frac{x_j^2+x_j+1}{3}.$$\n遇到第一个不是素数的结果就停止，非整数也会使迭代停止。不检查起点本身。若 $x_1,\\ldots,x_k$ 都是素数，而 $x_{k+1}$ 未通过检验，记 $a(n)=k$。\n\n对每个非负整数 $k$，是否都存在非负整数 $n$ 使 $a(n)=k$？",
+      "title": "二次迭代能否产生每一种连续素数值长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-162503-D195-XausaAllPrimeRunLengths",
+  "review_scope": {
+    "boundary_cases": "Zero successful steps means the very first test fails. The seed is never tested. An infinite orbit without failure has no finite length.",
+    "correspondence": {
+      "conclusion": "Some nonnegative starting value gives exactly that many successes.",
+      "correspondence": "The divisibility test rules out every nonintegral quotient. Integer division therefore agrees with exact division on each successful step. The earlier tests cover all indices strictly below the count. Failure at that count tests the next output. No term after failure is used.",
+      "definitions": "Nonnegative integer seeds and counts. A successful step produces an integer prime.",
+      "hypotheses": "An arbitrary nonnegative requested length.",
+      "reviewer": "site-review-t9bqzcL9PwOWMHDI7VEC3KxcYgoOZqP33hxX6JMUUR0",
+      "scope": "Zero successful steps means the very first test fails. The seed is never tested. An infinite orbit without failure has no finite length.",
+      "source_statement": "For a nonnegative integer $n$, start with $x_0=n$. At each step compute\n$$x_{j+1}=\\frac{x_j^2+x_j+1}{3}.$$\nStop at the first result that is not an integer prime, including any nonintegral result. The starting value is never tested. Write $a(n)=k$ if $x_1,\\ldots,x_k$ are prime and $x_{k+1}$ fails the test.\n\nFor every nonnegative integer $k$, is there a nonnegative integer $n$ with $a(n)=k$?"
+    },
+    "dependencies": "Natural numbers, division and divisibility, primality, function iteration, finite indices and lists.",
+    "domains": "Nonnegative integer seeds and counts. A successful step produces an integer prime.",
+    "nonvacuity": "Zero stops immediately and four has four successful steps.",
+    "preparer": "site-publication-0a0c4aa252f52fcdf96ff1926e5ced67b8d6c23f",
+    "reviewer": "site-review-t9bqzcL9PwOWMHDI7VEC3KxcYgoOZqP33hxX6JMUUR0",
+    "source_sha256": "ffe61356ca66c383b3950b51a404038e8808b48a96289e6afb0673268114f35c",
+    "target_digest": "843f620f4dcf18e4101646da8e6fff5f95603dde7274f7685a215466fabfe45d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Xausa"
+    ],
+    "locator": "Antti Karttunen, OEIS A401383, revision twenty seven, lines five through nine, definition and Xausa’s conjecture that every length occurs.",
+    "path": "README.md",
+    "prior_credit": "Paolo Xausa proposed the conjecture in Antti Karttunen’s entry. The Open Math Agents statement by thatoneguy006 uses a stopping test. The proposed reduction by para1lel retains two hypotheses.",
+    "revision": "0a0c4aa252f52fcdf96ff1926e5ced67b8d6c23f",
+    "sha256": "ffe61356ca66c383b3950b51a404038e8808b48a96289e6afb0673268114f35c"
+  },
+  "source_digest": "ffe61356ca66c383b3950b51a404038e8808b48a96289e6afb0673268114f35c",
+  "sources": {
+    "README.md": {
+      "sha256": "ffe61356ca66c383b3950b51a404038e8808b48a96289e6afb0673268114f35c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Logic.Function.Iterate\n\ndef karttunenStep (x : ℕ) : Prop :=\n  3 ∣ x ^ 2 + x + 1 ∧ Nat.Prime ((x ^ 2 + x + 1) / 3)\n\ndef karttunenValue (n j : ℕ) : ℕ :=\n  (fun x : ℕ => (x ^ 2 + x + 1) / 3)^[j] n\n\ndef karttunenRun (n k : ℕ) : Prop :=\n  (∀ j : ℕ, j < k → karttunenStep (karttunenValue n j)) ∧\n  ¬ karttunenStep (karttunenValue n k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ n : ℕ, karttunenRun n k\n",
+    "state": "preparing",
+    "target_digest": "843f620f4dcf18e4101646da8e6fff5f95603dde7274f7685a215466fabfe45d"
+  },
+  "target_id": "proposition"
+}
