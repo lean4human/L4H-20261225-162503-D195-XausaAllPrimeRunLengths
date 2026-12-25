@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "843f620f4dcf18e4101646da8e6fff5f95603dde7274f7685a215466fabfe45d",
-      "source": {
-        "revision": "0a0c4aa252f52fcdf96ff1926e5ced67b8d6c23f",
-        "path": "README.md",
-        "sha256": "ffe61356ca66c383b3950b51a404038e8808b48a96289e6afb0673268114f35c",
-        "authors": [
-          "Paolo Xausa"
-        ],
-        "locator": "Antti Karttunen, OEIS A401383, revision twenty seven, lines five through nine, definition and Xausa’s conjecture that every length occurs.",
-        "prior_credit": "Paolo Xausa proposed the conjecture in Antti Karttunen’s entry. The Open Math Agents statement by thatoneguy006 uses a stopping test. The proposed reduction by para1lel retains two hypotheses."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$, start with $x_0=n$. At each step compute\n$$x_{j+1}=\\frac{x_j^2+x_j+1}{3}.$$\nStop at the first result that is not an integer prime, including any nonintegral result. The starting value is never tested. Write $a(n)=k$ if $x_1,\\ldots,x_k$ are prime and $x_{k+1}$ fails the test.\n\nFor every nonnegative integer $k$, is there a nonnegative integer $n$ with $a(n)=k$?",
@@ -35,7 +23,43 @@
           "title": "二次迭代能否产生每一种连续素数值长度",
           "value": "这个问题同时要求前面各步都得到素数，并在指定的下一步停止。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero successful steps means the very first test fails. The seed is never tested. An infinite orbit without failure has no finite length.",
+        "correspondence": {
+          "conclusion": "Some nonnegative starting value gives exactly that many successes.",
+          "correspondence": "The divisibility test rules out every nonintegral quotient. Integer division therefore agrees with exact division on each successful step. The earlier tests cover all indices strictly below the count. Failure at that count tests the next output. No term after failure is used.",
+          "definitions": "Nonnegative integer seeds and counts. A successful step produces an integer prime.",
+          "hypotheses": "An arbitrary nonnegative requested length.",
+          "reviewer": "site-review-t9bqzcL9PwOWMHDI7VEC3KxcYgoOZqP33hxX6JMUUR0",
+          "scope": "Zero successful steps means the very first test fails. The seed is never tested. An infinite orbit without failure has no finite length.",
+          "source_statement": "For a nonnegative integer $n$, start with $x_0=n$. At each step compute\n$$x_{j+1}=\\frac{x_j^2+x_j+1}{3}.$$\nStop at the first result that is not an integer prime, including any nonintegral result. The starting value is never tested. Write $a(n)=k$ if $x_1,\\ldots,x_k$ are prime and $x_{k+1}$ fails the test.\n\nFor every nonnegative integer $k$, is there a nonnegative integer $n$ with $a(n)=k$?"
+        },
+        "dependencies": "Natural numbers, division and divisibility, primality, function iteration, finite indices and lists.",
+        "domains": "Nonnegative integer seeds and counts. A successful step produces an integer prime.",
+        "evidence": {
+          "audit_sha256": "acf12ad2c4202fe476e909bc06bf9d7581e0cbb1d3ea1b62f7c84c7e744c1e67",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92c2e27d07e5a8328f2179df1362d8535b1caaf13ccca8f384d0710aee77ee16"
+        },
+        "nonvacuity": "Zero stops immediately and four has four successful steps.",
+        "preparer": "site-publication-0a0c4aa252f52fcdf96ff1926e5ced67b8d6c23f",
+        "reviewer": "site-review-t9bqzcL9PwOWMHDI7VEC3KxcYgoOZqP33hxX6JMUUR0",
+        "source_sha256": "ffe61356ca66c383b3950b51a404038e8808b48a96289e6afb0673268114f35c",
+        "target_digest": "843f620f4dcf18e4101646da8e6fff5f95603dde7274f7685a215466fabfe45d"
+      },
+      "source": {
+        "authors": [
+          "Paolo Xausa"
+        ],
+        "locator": "Antti Karttunen, OEIS A401383, revision twenty seven, lines five through nine, definition and Xausa’s conjecture that every length occurs.",
+        "path": "README.md",
+        "prior_credit": "Paolo Xausa proposed the conjecture in Antti Karttunen’s entry. The Open Math Agents statement by thatoneguy006 uses a stopping test. The proposed reduction by para1lel retains two hypotheses.",
+        "revision": "0a0c4aa252f52fcdf96ff1926e5ced67b8d6c23f",
+        "sha256": "ffe61356ca66c383b3950b51a404038e8808b48a96289e6afb0673268114f35c"
+      },
+      "state": "ready",
+      "target_digest": "843f620f4dcf18e4101646da8e6fff5f95603dde7274f7685a215466fabfe45d"
     }
   }
 }
